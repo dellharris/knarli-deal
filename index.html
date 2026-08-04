@@ -481,7 +481,7 @@ body{background:var(--black);color:var(--bone);font-family:var(--body);overflow-
 
 .iduhouse{
   position:relative;overflow:hidden;
-  padding:clamp(90px,14vw,150px) clamp(20px,6vw,80px);
+  padding:clamp(44px,7vw,72px) clamp(20px,6vw,80px);
   text-align:center;
   background:
     radial-gradient(ellipse 80% 70% at 50% 30%, rgba(109,28,230,.28) 0%, rgba(59,7,100,.5) 45%, transparent 75%),
@@ -521,35 +521,29 @@ body{background:var(--black);color:var(--bone);font-family:var(--body);overflow-
 }
 @keyframes orbit1{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
-.iduhouse__inner{position:relative;z-index:2;max-width:680px;margin:0 auto}
+.iduhouse__inner{position:relative;z-index:2;max-width:560px;margin:0 auto}
 
 .iduhouse__powered{
   font-size:10px;letter-spacing:.45em;text-transform:uppercase;
-  color:rgba(168,85,247,.7);margin-bottom:28px;
+  color:rgba(168,85,247,.7);margin-bottom:16px;
 }
 
-/* Logo badge — white circle so PNG works on dark bg */
+/* Logo wrap — glow around transparent SVG */
 .iduhouse__badge-wrap{
-  position:relative;display:inline-block;margin-bottom:36px;
+  position:relative;display:inline-block;margin-bottom:20px;
 }
-/* Outer vibranium pulse ring */
 .iduhouse__badge-wrap::before{
   content:'';position:absolute;
-  inset:-36px;border-radius:50%;
+  inset:-32px;border-radius:50%;
   background:radial-gradient(ellipse at center,
-    rgba(139,92,246,.65) 0%,
-    rgba(109,40,217,.3) 38%,
-    transparent 68%);
+    rgba(139,92,246,.6) 0%,rgba(109,40,217,.25) 40%,transparent 68%);
   animation:vibraPulse 2.6s ease-in-out infinite;
 }
-/* Gold aura ring */
 .iduhouse__badge-wrap::after{
   content:'';position:absolute;
-  inset:-18px;border-radius:50%;
+  inset:-16px;border-radius:50%;
   background:radial-gradient(ellipse at center,
-    rgba(200,146,42,.35) 0%,
-    rgba(200,146,42,.1) 45%,
-    transparent 70%);
+    rgba(200,146,42,.3) 0%,rgba(200,146,42,.08) 45%,transparent 70%);
   animation:vibraPulse 2.6s ease-in-out infinite;
   animation-delay:1.3s;
 }
@@ -557,54 +551,38 @@ body{background:var(--black);color:var(--bone);font-family:var(--body);overflow-
   0%,100%{transform:scale(1);   opacity:.7}
   50%    {transform:scale(1.18);opacity:1}
 }
-.iduhouse__badge{
-  position:relative;z-index:1;
-  width:clamp(140px,24vw,200px);height:clamp(140px,24vw,200px);
-  border-radius:50%;background:#ffffff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:
-    0 0 0 2px rgba(200,146,42,.4),
-    0 0 0 4px rgba(139,92,246,.3),
-    0 0 40px rgba(139,92,246,.4),
-    0 0 80px rgba(139,92,246,.15);
-}
-.iduhouse__logo{
-  width:75%;height:auto;display:block;
+.iduhouse__svg{
+  width:clamp(80px,14vw,110px);height:auto;display:block;position:relative;z-index:1;
+  filter:drop-shadow(0 0 12px rgba(200,146,42,.5));
 }
 
 .iduhouse__name{
   font-family:var(--display);
-  font-size:clamp(52px,12vw,110px);
-  line-height:.88;letter-spacing:.04em;
-  /* Vibranium-to-gold gradient */
+  font-size:clamp(32px,7vw,60px);
+  line-height:.9;letter-spacing:.04em;
   background:linear-gradient(135deg, #a855f7 0%, #c8922a 55%, #f0d060 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  filter:drop-shadow(0 0 30px rgba(168,85,247,.5));
-  margin-bottom:16px;
+  filter:drop-shadow(0 0 18px rgba(168,85,247,.45));
+  margin-bottom:10px;
 }
 .iduhouse__power{
   font-family:var(--display);
-  font-size:clamp(13px,2.5vw,20px);
+  font-size:clamp(11px,1.8vw,15px);
   letter-spacing:.28em;
-  /* Shift gradient the other way */
   background:linear-gradient(135deg, #c8922a 0%, #e879f9 50%, #818cf8 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  margin-bottom:24px;
+  margin-bottom:20px;
   animation:powerShimmer 4s ease-in-out infinite;
 }
 @keyframes powerShimmer{
-  0%,100%{filter:drop-shadow(0 0 8px rgba(168,85,247,.4))}
-  50%    {filter:drop-shadow(0 0 20px rgba(168,85,247,.8)) drop-shadow(0 0 40px rgba(200,146,42,.4))}
-}
-.iduhouse__desc{
-  font-size:14px;color:rgba(200,185,220,.65);
-  line-height:1.8;font-weight:300;margin-bottom:40px;
+  0%,100%{filter:drop-shadow(0 0 6px rgba(168,85,247,.35))}
+  50%    {filter:drop-shadow(0 0 16px rgba(168,85,247,.7)) drop-shadow(0 0 30px rgba(200,146,42,.35))}
 }
 .iduhouse__cta{
   display:inline-block;
-  font-family:var(--display);font-size:clamp(13px,2vw,16px);
+  font-family:var(--display);font-size:clamp(11px,1.6vw,13px);
   letter-spacing:.22em;text-transform:uppercase;
-  padding:18px 40px;text-decoration:none;
+  padding:13px 28px;text-decoration:none;
   color:var(--bone);
   border:1px solid rgba(168,85,247,.5);
   position:relative;overflow:hidden;
@@ -617,9 +595,8 @@ body{background:var(--black);color:var(--bone);font-family:var(--body);overflow-
   opacity:0;transition:opacity .35s;
 }
 .iduhouse__cta:hover{
-  border-color:rgba(168,85,247,.9);
-  transform:translateY(-3px);
-  box-shadow:0 8px 32px rgba(139,92,246,.45),0 0 60px rgba(139,92,246,.2);
+  border-color:rgba(168,85,247,.9);transform:translateY(-2px);
+  box-shadow:0 6px 24px rgba(139,92,246,.4);
 }
 .iduhouse__cta:hover::before{opacity:1}
 
@@ -1015,16 +992,33 @@ body{background:var(--black);color:var(--bone);font-family:var(--body);overflow-
   <div class="iduhouse__inner">
     <p class="iduhouse__powered">POWERED BY</p>
 
-    <!-- Logo badge with vibranium glow -->
+    <!-- Logo badge with vibranium glow — inline SVG, no background -->
     <div class="iduhouse__badge-wrap">
-      <div class="iduhouse__badge">
-        <img src="assets/idu-house.png" alt="Idu House" class="iduhouse__logo"/>
-      </div>
+      <svg class="iduhouse__svg" viewBox="0 0 200 195" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Idu House">
+        <g stroke="#c8922a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- House outline -->
+          <path d="M100,12 L184,72 L184,170 L16,170 L16,72 Z"/>
+          <!-- Center figure head (largest, highest) -->
+          <circle cx="100" cy="57" r="12"/>
+          <!-- Left figure head -->
+          <circle cx="57" cy="81" r="8.5"/>
+          <!-- Right figure head -->
+          <circle cx="143" cy="81" r="8.5"/>
+          <!-- Arms: center sweeping out to side figures -->
+          <path d="M88,68 C76,74 66,78 57,90"/>
+          <path d="M112,68 C124,74 134,78 143,90"/>
+          <!-- Outer arms curving down -->
+          <path d="M49,89 C44,99 45,110 50,116"/>
+          <path d="M151,89 C156,99 155,110 150,116"/>
+          <!-- Two arch doorways at base -->
+          <path d="M50,170 L50,148 Q50,132 68,132 Q86,132 86,148 L86,170"/>
+          <path d="M114,170 L114,148 Q114,132 132,132 Q150,132 150,148 L150,170"/>
+        </g>
+      </svg>
     </div>
 
     <h2 class="iduhouse__name">IDU HOUSE</h2>
     <p class="iduhouse__power">AFRO TECH &nbsp;·&nbsp; REAL POWER</p>
-    <p class="iduhouse__desc">Building the infrastructure of Black creativity — <br>technology, strategy, and culture in one house.</p>
 
     <a href="https://iduhouse.com/[TODO_CREATOR_SERVICES_PATH]"
        target="_blank" rel="noopener"
